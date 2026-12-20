@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saffron &amp; Clay — Botanical Candle &amp; Home Fragrance Brand Guidelines</title>
+  <meta name="description" content="Complete brand identity, packaging system, colour palette, typography, and social applications for Saffron & Clay, an Irish botanical candle studio.">
+  <style>
+    :root {
+      --linen: #faf4eb;
+      --linen-deep: #f0e4d3;
+      --surface: #fffdf9;
+      --ink: #251b18;
+      --ink-soft: #5f4b44;
+      --saffron: #e09f3e;
+      --terracotta: #b84a39;
+      --botanical: #2e4f3e;
+      --fig: #4f2d47;
+      --border: #e3d3bf;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans); background: var(--linen); color: var(--ink);
+      line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 244, 235, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 74px; gap: 16px;
+    }
+    .brand-title {
+      font-family: var(--serif); font-size: 1.35rem; font-weight: 700;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracotta), var(--saffron));
+      color: #fff; display: grid; place-items: center; font-size: 0.85rem; font-family: var(--serif);
+    }
+    .nav-links { display: flex; gap: 22px; list-style: none; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--terracotta); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #2e4f3e 0%, #3d2437 52%, #8e382b 100%);
+      color: #fff; padding: 84px 0 76px; position: relative; overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: center; }
+    .eyebrow {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(224, 159, 62, 0.22); border: 1px solid rgba(224, 159, 62, 0.55);
+      color: #ffd58a; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+      line-height: 1.08; margin-bottom: 18px;
+    }
+    .hero p { font-size: 1.08rem; color: rgba(255,253,249,0.88); max-width: 540px; margin-bottom: 26px; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-pills span {
+      padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+    }
+    .hero-card {
+      background: var(--linen); color: var(--ink); border-radius: 22px; padding: 28px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.32);
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .sec-alt { background: var(--linen-deep); }
+    .sec-tag {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--terracotta); display: block; margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: var(--serif); font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      line-height: 1.15; margin-bottom: 12px;
+    }
+    .sec-lead { color: var(--ink-soft); max-width: 640px; margin-bottom: 34px; }
+
+    /* Logo suite */
+    .logo-controls { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .toggle-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .toggle-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .logo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .logo-box {
+      border-radius: 18px; padding: 34px 24px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 230px; transition: background .25s, color .25s; text-align: center;
+      background: var(--surface);
+    }
+    .logo-box.bg-dark { background: #251b18; color: #faf4eb; border-color: #3d2e29; }
+    .logo-box.bg-terra { background: #b84a39; color: #fffdf9; border-color: #9e3d2e; }
+    .logo-box.bg-forest { background: #2e4f3e; color: #faf4eb; border-color: #233d30; }
+    .logo-caption {
+      margin-top: 16px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; opacity: 0.72;
+    }
+
+    /* Palette */
+    .palette-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .swatch {
+      background: var(--surface); border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); cursor: pointer; transition: transform .2s;
+      box-shadow: 0 8px 20px rgba(37,27,24,0.06);
+    }
+    .swatch:hover { transform: translateY(-4px); }
+    .swatch-color { height: 132px; position: relative; }
+    .swatch-copy {
+      position: absolute; bottom: 10px; right: 10px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(0,0,0,0.45); color: #fff; font-size: 0.72rem; font-weight: 600;
+    }
+    .swatch-info { padding: 14px; }
+    .swatch-info h3 { font-size: 0.98rem; margin-bottom: 4px; }
+    .swatch-info p { font-size: 0.78rem; color: var(--ink-soft); font-family: monospace; }
+
+    /* Typography */
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .type-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 30px;
+    }
+    .type-specimen-serif { font-family: var(--serif); font-size: 3.1rem; line-height: 1.05; margin: 12px 0; color: var(--fig); }
+    .type-specimen-sans { font-family: var(--sans); font-size: 2.3rem; font-weight: 600; line-height: 1.15; margin: 12px 0; color: var(--botanical); }
+
+    /* Packaging Shelf */
+    .shelf-wrap {
+      background: linear-gradient(180deg, #fffdf9 0%, #f5eadb 74%, #e2ccb0 74%, #d3b896 100%);
+      border-radius: 24px; border: 1px solid var(--border); padding: 36px 24px 28px;
+      box-shadow: 0 22px 54px rgba(37,27,24,0.09); overflow: hidden;
+    }
+    .shelf-svg { width: 100%; height: auto; display: block; }
+
+    /* Interactive Label System */
+    .scent-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .scent-btn {
+      padding: 10px 18px; border-radius: 999px; border: 2px solid var(--border);
+      background: var(--surface); font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .scent-btn.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .label-studio {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 32px;
+    }
+    .label-artwork {
+      border: 2px solid var(--ink); border-radius: 10px; background: #faf4eb;
+      overflow: hidden; box-shadow: 0 18px 40px rgba(37,27,24,0.12);
+    }
+    .label-band {
+      padding: 14px 24px; color: #fff; display: flex; justify-content: space-between;
+      align-items: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .label-body { padding: 28px 28px 24px; text-align: center; }
+    .label-brand { font-size: 0.8rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-soft); }
+    .label-scent { font-family: var(--serif); font-size: 2.1rem; margin: 10px 0 8px; }
+    .label-notes {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin: 20px 0; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .label-notes strong { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+    .label-foot { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* Merch & Social */
+    .merch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 34px; }
+    .merch-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .merch-card h3 { font-family: var(--serif); font-size: 1.15rem; }
+    .merch-card p { font-size: 0.88rem; color: var(--ink-soft); }
+
+    .social-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .social-tile {
+      aspect-ratio: 1 / 1; border-radius: 18px; padding: 28px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 16px 38px rgba(37,27,24,0.14);
+    }
+    .social-tile h4 { font-family: var(--serif); font-size: 1.65rem; line-height: 1.15; }
+    .social-tile small { font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+
+    footer {
+      background: var(--ink); color: rgba(250,244,235,0.82); padding: 44px 0; font-size: 0.9rem;
+    }
+    .foot-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .type-grid, .label-studio { grid-template-columns: 1fr; }
+      .palette-grid { grid-template-columns: repeat(2, 1fr); }
+      .logo-grid, .merch-grid, .social-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand-title"><span class="brand-badge">S&amp;C</span>Saffron &amp; Clay</a>
+      <ul class="nav-links">
+        <li><a href="#logos">Logo Suite</a></li>
+        <li><a href="#palette">Palette</a></li>
+        <li><a href="#packaging">Packaging</a></li>
+        <li><a href="#labels">Label System</a></li>
+        <li><a href="#merch">Merch &amp; Social</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Brand Identity &amp; Packaging Guidelines</span>
+          <h1>Saffron &amp; Clay — Botanical Candles &amp; Home Fragrance</h1>
+          <p>A tactile, spice-toned identity system for an independent Cork studio hand-pouring soy and rapeseed wax candles in reusable stoneware vessels, amber apothecary jars, and reed diffusers.</p>
+          <div class="hero-pills">
+            <span>Logo Suite</span>
+            <span>5-Colour Botanical Palette</span>
+            <span>Stoneware &amp; Apothecary Packaging</span>
+            <span>Interactive Label System</span>
+            <span>Merch &amp; Social Kit</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <svg viewBox="0 0 420 270" width="100%" aria-label="Saffron and Clay brand emblem preview">
+            <rect width="420" height="270" rx="14" fill="#faf4eb"/>
+            <rect x="14" y="14" width="392" height="242" rx="10" fill="none" stroke="#b84a39" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <!-- Botanical flame + clay vessel emblem -->
+            <g transform="translate(210,104)">
+              <circle r="54" fill="#2e4f3e"/>
+              <path d="M0,-36 C12,-20 14,-8 0,4 C-14,-8 -12,-20 0,-36 Z" fill="#e09f3e"/>
+              <path d="M0,-24 C6,-14 7,-6 0,0 C-7,-6 -6,-14 0,-24 Z" fill="#faf4eb"/>
+              <path d="M-24,10 L24,10 L18,34 C16,39 -16,39 -18,34 Z" fill="#b84a39"/>
+              <line x1="-26" y1="10" x2="26" y2="10" stroke="#faf4eb" stroke-width="2.5"/>
+            </g>
+            <text x="210" y="196" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#251b18" letter-spacing="2">SAFFRON &amp; CLAY</text>
+            <text x="210" y="220" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#b84a39" letter-spacing="4">BOTANICAL HOME FRAGRANCE &middot; CORK</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="logos">
+      <div class="container">
+        <span class="sec-tag">01 / Brand Marks</span>
+        <h2 class="sec-title">Logo Suite &amp; Contrast Rules</h2>
+        <p class="sec-lead">Switch backgrounds below to verify contrast across warm linen, espresso ink, kiln terracotta, and botanical sage surfaces.</p>
+
+        <div class="logo-controls">
+          <button class="toggle-btn active" data-bg="">Warm Linen</button>
+          <button class="toggle-btn" data-bg="bg-dark">Espresso Dark</button>
+          <button class="toggle-btn" data-bg="bg-terra">Kiln Terracotta</button>
+          <button class="toggle-btn" data-bg="bg-forest">Botanical Sage</button>
+        </div>
+
+        <div class="logo-grid" id="logoGrid">
+          <div class="logo-box">
+            <svg viewBox="0 0 240 130" width="210" aria-label="Primary stacked logo">
+              <circle cx="120" cy="36" r="28" fill="#e09f3e"/>
+              <path d="M120,16 C127,25 128,33 120,40 C112,33 113,25 120,16 Z" fill="#251b18"/>
+              <path d="M106,44 L134,44 L130,57 L110,57 Z" fill="#b84a39"/>
+              <text x="120" y="94" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="currentColor" letter-spacing="1.5">SAFFRON &amp; CLAY</text>
+              <text x="120" y="114" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="currentColor" opacity="0.72" letter-spacing="3.5">BOTANICAL STUDIO</text>
+            </svg>
+            <div class="logo-caption">Primary Stacked Lockup</div>
+          </div>
+
+          <div class="logo-box">
+            <svg viewBox="0 0 280 90" width="250" aria-label="Horizontal wordmark">
+              <circle cx="34" cy="45" r="22" fill="#b84a39"/>
+              <path d="M34,29 C40,37 40,44 34,50 C28,44 28,37 34,29 Z" fill="#e09f3e"/>
+              <text x="70" y="45" font-family="Georgia,serif" font-size="22" font-weight="700" fill="currentColor" letter-spacing="1">SAFFRON &amp; CLAY</text>
+              <text x="71" y="63" font-family="sans-serif" font-size="9" font-weight="700" fill="currentColor" opacity="0.72" letter-spacing="3">HAND-POURED IN CORK</text>
+            </svg>
+            <div class="logo-caption">Horizontal Wordmark</div>
+          </div>
+
+          <div class="logo-box">
+            <svg viewBox="0 0 140 140" width="120" aria-label="Monogram seal">
+              <circle cx="70" cy="70" r="58" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="70" cy="70" r="50" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="70" y="79" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="currentColor">S&amp;C</text>
+              <text x="70" y="102" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="currentColor" letter-spacing="2.5">EST. CORK</text>
+            </svg>
+            <div class="logo-caption">Wax Seal &amp; Lid Stamp</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="palette" class="sec-alt">
+      <div class="container">
+        <span class="sec-tag">02 / Colour &amp; Typography</span>
+        <h2 class="sec-title">Botanical &amp; Kiln Colour Palette</h2>
+        <p class="sec-lead">Click any swatch to copy its HEX code. Inspired by dried saffron threads, unglazed terracotta clay, woodland sage, and spiced orchard fig.</p>
+
+        <div class="palette-grid">
+          <div class="swatch" data-hex="#E09F3E">
+            <div class="swatch-color" style="background:#E09F3E"><span class="swatch-copy">Copy</span></div>
+            <div class="swatch-info"><h3>Saffron Gold</h3><p>#E09F3E<br>RGB 224, 159, 62</p></div>
+          </div>
+          <div class="swatch" data-hex="#B84A39">
+            <div class="swatch-color" style="background:#B84A39"><span class="swatch-copy">Copy</span></div>
+            <div class="swatch-info"><h3>Kiln Terracotta</h3><p>#B84A39<br>RGB 184, 74, 57</p></div>
+          </div>
+          <div class="swatch" data-hex="#2E4F3E">
+            <div class="swatch-color" style="background:#2E4F3E"><span class="swatch-copy">Copy</span></div>
+            <div class="swatch-info"><h3>Botanical Sage</h3><p>#2E4F3E<br>RGB 46, 79, 62</p></div>
+          </div>
+          <div class="swatch" data-hex="#4F2D47">
+            <div class="swatch-color" style="background:#4F2D47"><span class="swatch-copy">Copy</span></div>
+            <div class="swatch-info"><h3>Spiced Fig</h3><p>#4F2D47<br>RGB 79, 45, 71</p></div>
+          </div>
+          <div class="swatch" data-hex="#FAF4EB">
+            <div class="swatch-color" style="background:#FAF4EB;border-bottom:1px solid #e3d3bf"><span class="swatch-copy" style="color:#251b18;background:rgba(255,255,255,0.8)">Copy</span></div>
+            <div class="swatch-info"><h3>Warm Linen</h3><p>#FAF4EB<br>RGB 250, 244, 235</p></div>
+          </div>
+        </div>
+
+        <div class="type-grid" style="margin-top:32px">
+          <div class="type-card">
+            <span class="sec-tag">Display &amp; Packaging Titles</span>
+            <div class="type-specimen-serif">Editorial Serif</div>
+            <p style="color:var(--ink-soft);font-size:.92rem">Used for scent names, vessel embossing, and headline quotes. High contrast strokes echo apothecary printmaking.</p>
+          </div>
+          <div class="type-card">
+            <span class="sec-tag">Notes, Batch Codes &amp; UI</span>
+            <div class="type-specimen-sans">Clean Humanist Sans</div>
+            <p style="color:var(--ink-soft);font-size:.92rem">Used in tracked uppercase for fragrance pyramids, burn-time tables, CLP safety copy, and e-commerce navigation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packaging">
+      <div class="container">
+        <span class="sec-tag">03 / Packaging System</span>
+        <h2 class="sec-title">The Complete Shelf Lineup</h2>
+        <p class="sec-lead">Designed to sit together with unmistakable colour blocking on boutique shelves: matte ceramic candle vessel, amber apothecary jar, reed diffuser with carton, long matchbox, and kraft gift bag.</p>
+
+        <div class="shelf-wrap" id="shelfPreview">
+          <svg class="shelf-svg" viewBox="0 0 1120 420" aria-label="Saffron and Clay packaging lineup">
+            <defs>
+              <linearGradient id="ceramicGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c95b49"/><stop offset="45%" stop-color="#b84a39"/><stop offset="100%" stop-color="#8c3326"/>
+              </linearGradient>
+              <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8f4919"/><stop offset="35%" stop-color="#6e3310"/><stop offset="100%" stop-color="#451e08"/>
+              </linearGradient>
+              <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#355b48"/><stop offset="100%" stop-color="#223d30"/>
+              </linearGradient>
+              <linearGradient id="kraftGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d8b68a"/><stop offset="100%" stop-color="#bc9465"/>
+              </linearGradient>
+              <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+                <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#251b18" flood-opacity="0.22"/>
+              </filter>
+            </defs>
+
+            <!-- 1. Ceramic Candle Vessel -->
+            <g transform="translate(55,135)" filter="url(#sh)">
+              <ellipse cx="90" cy="18" rx="74" ry="14" fill="#f7eedf"/>
+              <path d="M16,18 L16,185 C16,204 164,204 164,185 L164,18 Z" fill="url(#ceramicGrad)"/>
+              <ellipse cx="90" cy="18" rx="74" ry="14" fill="none" stroke="#e58a78" stroke-width="2"/>
+              <line x1="90" y1="4" x2="90" y2="18" stroke="#251b18" stroke-width="3"/>
+              <!-- Wrap label -->
+              <rect x="26" y="64" width="128" height="100" rx="4" fill="#faf4eb"/>
+              <rect x="26" y="64" width="128" height="22" rx="4" fill="#4f2d47"/>
+              <text x="90" y="79" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="#ffd58a" letter-spacing="2">NO. 01</text>
+              <text x="90" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#251b18">Saffron &amp; Fig</text>
+              <text x="90" y="126" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#5f4b44" letter-spacing="1.4">SOY &amp; RAPESEED WAX</text>
+              <line x1="48" y1="138" x2="132" y2="138" stroke="#e3d3bf"/>
+              <text x="90" y="153" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#b84a39" letter-spacing="1.5">240G &middot; 50 HRS</text>
+            </g>
+
+            <!-- 2. Amber Apothecary Jar -->
+            <g transform="translate(265,150)" filter="url(#sh)">
+              <rect x="30" y="0" width="90" height="28" rx="6" fill="#251b18"/>
+              <rect x="26" y="24" width="98" height="10" rx="3" fill="#3a2c27"/>
+              <rect x="14" y="34" width="122" height="154" rx="14" fill="url(#amberGrad)"/>
+              <rect x="22" y="42" width="14" height="134" rx="7" fill="#fff" opacity="0.14"/>
+              <rect x="22" y="64" width="106" height="96" rx="3" fill="#faf4eb"/>
+              <rect x="22" y="64" width="106" height="18" fill="#e09f3e"/>
+              <text x="75" y="76" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#251b18" letter-spacing="2">NO. 02</text>
+              <text x="75" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#251b18">Cedar &amp;</text>
+              <text x="75" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#251b18">Sweet Orange</text>
+              <text x="75" y="144" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#5f4b44" letter-spacing="1.3">APOTHECARY JAR &middot; 180G</text>
+            </g>
+
+            <!-- 3. Reed Diffuser + Box -->
+            <g transform="translate(455,60)" filter="url(#sh)">
+              <!-- Reeds -->
+              <line x1="158" y1="90" x2="132" y2="5" stroke="#c79e6b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="164" y1="90" x2="156" y2="0" stroke="#b58954" stroke-width="4" stroke-linecap="round"/>
+              <line x1="170" y1="90" x2="184" y2="4" stroke="#c79e6b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="175" y1="90" x2="205" y2="14" stroke="#a67a47" stroke-width="4" stroke-linecap="round"/>
+              <!-- Tall Box -->
+              <rect x="0" y="34" width="112" height="244" rx="6" fill="url(#boxGrad)"/>
+              <rect x="14" y="68" width="84" height="148" rx="4" fill="#faf4eb"/>
+              <circle cx="56" cy="96" r="16" fill="#e09f3e"/>
+              <text x="56" y="101" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#251b18">S&amp;C</text>
+              <text x="56" y="136" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#251b18">Cardamom</text>
+              <text x="56" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#251b18">&amp; Bergamot</text>
+              <text x="56" y="182" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#2e4f3e" font-weight="700" letter-spacing="1.5">REED DIFFUSER</text>
+              <text x="56" y="198" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#5f4b44">150ML</text>
+              <!-- Diffuser Bottle -->
+              <rect x="148" y="88" width="38" height="22" rx="4" fill="#e09f3e"/>
+              <rect x="122" y="110" width="90" height="168" rx="16" fill="#4f2d47"/>
+              <rect x="132" y="154" width="70" height="82" rx="3" fill="#faf4eb"/>
+              <text x="167" y="184" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#251b18">No. 03</text>
+              <text x="167" y="204" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#5f4b44" letter-spacing="1">DIFFUSER</text>
+              <text x="167" y="220" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="700" fill="#4f2d47">150ML</text>
+            </g>
+
+            <!-- 4. Long Safety Matchbox -->
+            <g transform="translate(705,222)" filter="url(#sh)">
+              <rect x="0" y="0" width="144" height="116" rx="8" fill="#4f2d47"/>
+              <rect x="10" y="10" width="124" height="96" rx="4" fill="none" stroke="#e09f3e" stroke-width="1.5"/>
+              <path d="M72,26 C80,38 80,48 72,56 C64,48 64,38 72,26 Z" fill="#e09f3e"/>
+              <text x="72" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#faf4eb">SAFFRON &amp; CLAY</text>
+              <text x="72" y="92" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#ffd58a" letter-spacing="2">50 LONG MATCHES</text>
+            </g>
+
+            <!-- 5. Kraft Gift Bag -->
+            <g transform="translate(882,92)" filter="url(#sh)">
+              <path d="M52,38 C52,-4 128,-4 128,38" fill="none" stroke="#e09f3e" stroke-width="6" stroke-linecap="round"/>
+              <rect x="0" y="38" width="180" height="208" rx="8" fill="url(#kraftGrad)"/>
+              <rect x="0" y="38" width="180" height="18" fill="#c79e6b"/>
+              <circle cx="90" cy="128" r="42" fill="#2e4f3e"/>
+              <text x="90" y="135" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#e09f3e">S&amp;C</text>
+              <text x="90" y="198" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#251b18" letter-spacing="1.2">SAFFRON &amp; CLAY</text>
+              <text x="90" y="216" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#5f4b44" letter-spacing="2.2">CORK, IRELAND</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="labels" class="sec-alt">
+      <div class="container">
+        <span class="sec-tag">04 / Interactive Label System</span>
+        <h2 class="sec-title">Colour-Coded Scent Architecture</h2>
+        <p class="sec-lead">Select a fragrance below to inspect how the wrap label adapts its colour band, fragrance pyramid, and batch metadata across the core collection.</p>
+
+        <div class="scent-tabs" id="scentTabs">
+          <button class="scent-btn active" data-scent="0">No. 01 Saffron &amp; Fig</button>
+          <button class="scent-btn" data-scent="1">No. 02 Cedar &amp; Sweet Orange</button>
+          <button class="scent-btn" data-scent="2">No. 03 Cardamom &amp; Bergamot</button>
+          <button class="scent-btn" data-scent="3">No. 04 Smoked Plum &amp; Clove</button>
+        </div>
+
+        <div class="label-studio">
+          <div class="label-artwork" id="labelCard">
+            <div class="label-band" id="lblBand" style="background:#4f2d47">
+              <span id="lblNum">NO. 01 &middot; SIGNATURE</span>
+              <span id="lblBatch">BATCH 26-04</span>
+            </div>
+            <div class="label-body">
+              <div class="label-brand">Saffron &amp; Clay &middot; Cork</div>
+              <div class="label-scent" id="lblTitle">Saffron &amp; Wild Fig</div>
+              <p id="lblDesc" style="font-size:.9rem;color:var(--ink-soft)">Warm golden saffron threads layered over sun-ripened orchard fig and creamy sandalwood.</p>
+              <div class="label-notes">
+                <div><strong>Top</strong><span id="lblTop">Saffron, Bergamot</span></div>
+                <div><strong>Heart</strong><span id="lblHeart">Black Fig, Neroli</span></div>
+                <div><strong>Base</strong><span id="lblBase">Sandalwood, Amber</span></div>
+              </div>
+              <div class="label-foot">
+                <span>100% Botanical Soy &amp; Rapeseed Wax</span>
+                <span id="lblWeight">240g / 50 hr burn</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-family:var(--serif);font-size:1.5rem;margin-bottom:12px">Print &amp; Foil Specification</h3>
+            <ul style="padding-left:18px;color:var(--ink-soft);font-size:.95rem;display:grid;gap:10px">
+              <li><strong>Stock:</strong> 120gsm uncoated cotton rag with subtle deckle texture and moisture-resistant adhesive.</li>
+              <li><strong>Foil Accent:</strong> Warm satin gold foil on the top band numeral and wax-seal emblem.</li>
+              <li><strong>Colour Coding:</strong> Each fragrance family carries a distinct band colour from the 5-colour studio palette for instant shelf navigation.</li>
+              <li><strong>Refill Programme:</strong> Back label includes QR refill instructions for returning stoneware vessels in-store.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="merch">
+      <div class="container">
+        <span class="sec-tag">05 / Applications</span>
+        <h2 class="sec-title">Merchandise &amp; Social Campaign Kit</h2>
+        <p class="sec-lead">Extending the identity beyond vessels into gifting touchpoints, retail collateral, and square social media launch templates.</p>
+
+        <div class="merch-grid">
+          <div class="merch-card">
+            <svg viewBox="0 0 280 170" width="100%">
+              <rect width="280" height="170" rx="12" fill="#f3e9dc"/>
+              <path d="M108,46 C108,16 172,16 172,46" fill="none" stroke="#b84a39" stroke-width="5"/>
+              <rect x="82" y="46" width="116" height="106" rx="6" fill="#faf4eb" stroke="#d7c4ac" stroke-width="2"/>
+              <circle cx="140" cy="92" r="24" fill="#2e4f3e"/>
+              <text x="140" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#e09f3e">S&amp;C</text>
+              <text x="140" y="136" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#251b18" letter-spacing="2">SAFFRON &amp; CLAY</text>
+            </svg>
+            <h3>Heavyweight Linen Tote</h3>
+            <p>Two-colour screenprint in Botanical Sage and Saffron Gold on unbleached Irish linen.</p>
+          </div>
+
+          <div class="merch-card">
+            <svg viewBox="0 0 280 170" width="100%">
+              <rect width="280" height="170" rx="12" fill="#2e4f3e"/>
+              <rect x="44" y="28" width="192" height="114" rx="6" fill="#faf4eb"/>
+              <circle cx="140" cy="64" r="18" fill="#b84a39"/>
+              <text x="140" y="69" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#faf4eb">S&amp;C</text>
+              <text x="140" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#251b18">Thank you for burning slowly.</text>
+              <text x="140" y="122" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#5f4b44" letter-spacing="1.8">TRIM WICK TO 5MM BEFORE EVERY LIGHT</text>
+            </svg>
+            <h3>Wax-Sealed Care Card</h3>
+            <p>Included inside every online order with candle care tips and vessel reuse ideas.</p>
+          </div>
+
+          <div class="merch-card">
+            <svg viewBox="0 0 280 170" width="100%">
+              <rect width="280" height="170" rx="12" fill="#4f2d47"/>
+              <rect x="54" y="34" width="172" height="102" rx="8" fill="#faf4eb"/>
+              <rect x="54" y="76" width="172" height="18" fill="#e09f3e"/>
+              <rect x="131" y="34" width="18" height="102" fill="#e09f3e"/>
+              <circle cx="140" cy="85" r="22" fill="#b84a39"/>
+              <text x="140" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#fff">S&amp;C</text>
+            </svg>
+            <h3>Gifting Ribbon &amp; Duo Box</h3>
+            <p>Woven saffron grosgrain ribbon paired with rigid recycled board for seasonal gift sets.</p>
+          </div>
+        </div>
+
+        <div class="social-grid" id="socialPreview">
+          <div class="social-tile" style="background:linear-gradient(150deg,#b84a39,#7c2b20)">
+            <small>Launch Campaign &middot; 01</small>
+            <h4>Hand-poured botanical light for slow evenings.</h4>
+            <small>SAFFRON &amp; CLAY &middot; CORK</small>
+          </div>
+          <div class="social-tile" style="background:linear-gradient(150deg,#2e4f3e,#1c3327)">
+            <small>Scent Pyramid &middot; 02</small>
+            <h4>Top: Crushed Cardamom<br>Heart: Bergamot Leaf<br>Base: Warm Cedar</h4>
+            <small>NO. 03 REED DIFFUSER</small>
+          </div>
+          <div class="social-tile" style="background:linear-gradient(150deg,#4f2d47,#8a4c3e)">
+            <small>Refill Studio &middot; 03</small>
+            <h4>Keep the stoneware. Bring it back for 25% off refills.</h4>
+            <small>ZERO-WASTE VESSELS</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-flex">
+      <div><strong>Saffron &amp; Clay</strong> &mdash; Brand Identity &amp; Packaging Project</div>
+      <div>Designed by <a href="https://donnareilly.site/" style="color:#e09f3e;text-decoration:underline">Donna Reilly</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Logo background switcher
+    const logoBtns = document.querySelectorAll('.toggle-btn');
+    const logoBoxes = document.querySelectorAll('.logo-box');
+    logoBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        logoBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cls = btn.dataset.bg;
+        logoBoxes.forEach(box => {
+          box.className = 'logo-box' + (cls ? ' ' + cls : '');
+        });
+      });
+    });
+
+    // Click to copy HEX
+    document.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        const hex = sw.dataset.hex;
+        const badge = sw.querySelector('.swatch-copy');
+        if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+        badge.textContent = 'Copied ' + hex;
+        setTimeout(() => badge.textContent = 'Copy', 1400);
+      });
+    });
+
+    // Interactive scent label switcher
+    const scents = [
+      {
+        band: '#4f2d47', num: 'NO. 01 · SIGNATURE', batch: 'BATCH 26-04',
+        title: 'Saffron & Wild Fig',
+        desc: 'Warm golden saffron threads layered over sun-ripened orchard fig and creamy sandalwood.',
+        top: 'Saffron, Bergamot', heart: 'Black Fig, Neroli', base: 'Sandalwood, Amber',
+        weight: '240g / 50 hr burn'
+      },
+      {
+        band: '#e09f3e', num: 'NO. 02 · APOTHECARY', batch: 'BATCH 26-07',
+        title: 'Cedar & Sweet Orange',
+        desc: 'Zesty cold-pressed blood orange balanced with dry Atlas cedarwood and crushed clove bud.',
+        top: 'Sweet Orange, Petitgrain', heart: 'Clove, Rosemary', base: 'Atlas Cedar, Vetiver',
+        weight: '180g / 40 hr burn'
+      },
+      {
+        band: '#2e4f3e', num: 'NO. 03 · BOTANICAL', batch: 'BATCH 26-11',
+        title: 'Cardamom & Bergamot',
+        desc: 'Crisp green cardamom pods and bright Italian bergamot steeped in white tea and oakwood.',
+        top: 'Bergamot, Green Tea', heart: 'Crushed Cardamom, Sage', base: 'Oakwood, Musk',
+        weight: '150ml / 14 wk diffuse'
+      },
+      {
+        band: '#b84a39', num: 'NO. 04 · AUTUMN HEARTH', batch: 'BATCH 26-15',
+        title: 'Smoked Plum & Clove',
+        desc: 'Rich orchard damson plum warmed with roasted cinnamon bark, birch tar, and vanilla bean.',
+        top: 'Damson Plum, Cassis', heart: 'Clove, Cinnamon Bark', base: 'Smoked Birch, Vanilla',
+        weight: '240g / 50 hr burn'
+      }
+    ];
+    document.querySelectorAll('.scent-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scent-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const s = scents[+btn.dataset.scent];
+        const band = document.getElementById('lblBand');
+        band.style.background = s.band;
+        band.style.color = s.band === '#e09f3e' ? '#251b18' : '#ffffff';
+        document.getElementById('lblNum').textContent = s.num;
+        document.getElementById('lblBatch').textContent = s.batch;
+        document.getElementById('lblTitle').textContent = s.title;
+        document.getElementById('lblDesc').textContent = s.desc;
+        document.getElementById('lblTop').textContent = s.top;
+        document.getElementById('lblHeart').textContent = s.heart;
+        document.getElementById('lblBase').textContent = s.base;
+        document.getElementById('lblWeight').textContent = s.weight;
+      });
+    });
+  </script>
+</body>
+</html>
